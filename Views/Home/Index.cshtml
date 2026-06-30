@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Home Dashboard";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3 text-center shadow-sm border-0 mt-4" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+    <div class="container-fluid py-4">
+        <h1 class="display-4 font-weight-bold text-dark">🍽️ Welcome to BiteCraft Kitchen</h1>
+        <p class="col-md-8 mx-auto fs-5 text-muted mt-3">
+            Manage your restaurant operations smoothly. Track live orders, customize your digital food menu, and process fast checkouts all from one consolidated system dashboard.
+        </p>
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            <a asp-controller="Restaurant" asp-action="OrderForm" class="btn btn-success btn-lg px-4 shadow-sm">🛒 Create New Order</a>
+            <a asp-controller="Restaurant" asp-action="FoodMenu" class="btn btn-outline-dark btn-lg px-4">📋 View Menu</a>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5 g-4 justify-content-center">
+    
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 text-center p-3">
+            <div class="card-body">
+                <div class="fs-1 mb-3">🍕</div>
+                <h4 class="card-title font-weight-bold text-dark">Menu Manager</h4>
+                <p class="card-text text-muted small">Add new delicious dishes, assign culinary categories, and manage pricing variables instantly inside the SQL Server database.</p>
+                <a asp-controller="Restaurant" asp-action="FoodMenu" class="btn btn-sm btn-primary mt-2 px-4 rounded-pill">Open Menu</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 text-center p-3">
+            <div class="card-body">
+                <div class="fs-1 mb-3">🛍️</div>
+                <h4 class="card-title font-weight-bold text-dark">Order Entry</h4>
+                <p class="card-text text-muted small">Input customer details, pick items via live drop downs, and let our custom jQuery engine compute validation checks and pricing totals.</p>
+                <a asp-controller="Restaurant" asp-action="OrderForm" class="btn btn-sm btn-success mt-2 px-4 rounded-pill">Open Form</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 text-center p-3">
+            <div class="card-body">
+                <div class="fs-1 mb-3">📊</div>
+                <h4 class="card-title font-weight-bold text-dark">Kitchen Queue</h4>
+                <p class="card-text text-muted small">Track pending orders sent straight to the backline kitchen staff. View order receipts, or instantly cancel/clear them out from active display logs.</p>
+                <a asp-controller="Restaurant" asp-action="ViewOrders" class="btn btn-sm btn-info text-white mt-2 px-4 rounded-pill">Open Queue</a>
+            </div>
+        </div>
+    </div>
+
+</div>

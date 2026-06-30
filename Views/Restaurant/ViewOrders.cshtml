@@ -1,0 +1,54 @@
+@model IEnumerable<Mahrukh_Arshad_IU05_0123_0529.Models.Order>
+
+@{
+    ViewData["Title"] = "All Active Orders";
+}
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">📋 Kitchen Order Queue</h3>
+            <a asp-action="OrderForm" class="btn btn-success btn-sm">🛒 Place New Order</a>
+        </div>
+        <div class="card-body">
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info text-center my-4">
+                    No orders have been placed yet. Go to the Order Form to add some!
+                </div>
+            }
+            else
+            {
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Food Item Ordered</th>
+                            <th>Quantity</th>
+                            <th>Total Gross Price</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var order in Model)
+                        {
+                            <tr>
+                                <td>#@order.OrderID</td>
+                                <td><strong>@order.CustomerName</strong></td>
+                                <td>@(order.FoodItem != null ? order.FoodItem.FoodName : "Unknown Item")</td>
+                                <td>@order.Quantity</td>
+                                <td class="text-success font-weight-bold">$@order.TotalAmount.ToString("0.00")</td>
+                                <td class="text-center">
+                                    <form asp-action="DeleteOrder" asp-route-id="@order.OrderID" method="post" onsubmit="return confirm('Are you sure you want to cancel/delete this order?');">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">🗑️ Cancel Order</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>
